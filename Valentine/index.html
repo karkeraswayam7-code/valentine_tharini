@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hey Tharini 💝</title>
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+    }
+
+    /* FIRST SCREEN */
+    .first {
+      height: 100%;
+      background: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .first h1 {
+      font-size: 32px;
+      font-weight: 700;
+    }
+
+    .first p {
+      margin-top: 10px;
+      color: #aaa;
+      font-size: 14px;
+    }
+
+    /* SECOND SCREEN */
+    .second {
+      display: none;
+      height: 100%;
+      background: #ffd6e6;
+      position: relative;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* HEARTS */
+    .heart {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      background: pink;
+      transform: rotate(45deg);
+      animation: float 6s ease-in-out infinite;
+      opacity: 0.9;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: '';
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      background: inherit;
+      border-radius: 50%;
+    }
+
+    .heart::before { top: -17px; left: 0; }
+    .heart::after { left: -17px; top: 0; }
+
+    @keyframes float {
+      0% { transform: translateY(0) rotate(45deg); }
+      50% { transform: translateY(-15px) rotate(45deg); }
+      100% { transform: translateY(0) rotate(45deg); }
+    }
+
+    /* LOVE BOX */
+    .box {
+      background: #ffe6f0;
+      border-radius: 28px;
+      padding: 30px 26px;
+      max-width: 340px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(128,0,0,0.25);
+      opacity: 0;
+      transform: scale(0.9);
+      transition: all 0.6s ease;
+    }
+
+    .box.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .box h2 {
+      color: maroon;
+      font-weight: 700;
+      font-size: 22px;
+      margin-bottom: 24px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    button {
+      border: none;
+      padding: 10px 26px;
+      border-radius: 24px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .yes { background: maroon; color: white; }
+    .no { background: green; color: white; }
+  </style>
+</head>
+<body>
+
+  <div class="first" onclick="start()">
+    <h1>HEY THARINI N.</h1>
+    <p>click anywhere</p>
+  </div>
+
+  <div class="second" id="second">
+    <div class="box" id="box">
+      <h2>HEY THARINI!!<br>WILL YOU BE MY VALENTINE 💝</h2>
+      <div class="buttons">
+        <button class="yes" onclick="goYes()">Yes</button>
+        <button class="no" id="noBtn" onmouseover="moveNo()">No</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function start() {
+      document.querySelector('.first').style.display = 'none';
+      const s = document.getElementById('second');
+      s.style.display = 'flex';
+
+      const colors = ['#ff9ecb', '#ffb6d5', '#ff7fbf', '#ff5fa2'];
+
+      for (let i = 0; i < 30; i++) {
+        const h = document.createElement('div');
+        h.className = 'heart';
+        h.style.left = Math.random() * 100 + 'vw';
+        h.style.top = Math.random() * 100 + 'vh';
+        h.style.background = colors[Math.floor(Math.random() * colors.length)];
+        h.style.animationDelay = Math.random() * 5 + 's';
+        s.appendChild(h);
+      }
+
+      setTimeout(() => document.getElementById('box').classList.add('show'), 500);
+    }
+
+    function moveNo() {
+      const btn = document.getElementById('noBtn');
+      const x = Math.random() * 200 - 100;
+      const y = Math.random() * 200 - 100;
+      btn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    function goYes() {
+      window.location.href = 'yes.html';
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I KNEW IT!! 🥹</title>
+<style>
+* { box-sizing: border-box; margin:0; padding:0; }
+body {
+  min-height: 100vh;
+  background: #ffd6e6;
+  font-family: Arial, Helvetica, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Hearts background */
+.hearts { position: fixed; inset:0; z-index:0; pointer-events:none; }
+.heart { position: absolute; font-size:34px; opacity:0; animation: fadeHeart 3s ease-in-out infinite; }
+@keyframes fadeHeart { 0%{opacity:0;}50%{opacity:0.5;}100%{opacity:0;} }
+
+/* Content above hearts */
+.content { position: relative; z-index:2; text-align:center; max-width:90%; }
+h1 { color:#800020; font-size:42px; font-weight:bold; margin-bottom:25px; }
+
+.box { background:#ffe4ef; border-radius:22px; padding:28px 24px; box-shadow:0 12px 30px rgba(0,0,0,0.12); }
+.box-title { color:#800020; font-weight:bold; font-size:18px; margin-bottom:16px; }
+.gift-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.gift {
+  background:white; border-radius:16px; padding:16px 10px;
+  font-size:14px; font-weight:bold; color:#800020; cursor:pointer;
+  transition:transform 0.2s ease; display:flex; flex-direction:column; align-items:center;
+}
+.gift:hover { transform: scale(1.05); }
+.gift img { width:32px; height:32px; margin-bottom:6px; }
+
+/* Content area for images/letter */
+.content-area { display:none; max-height:350px; overflow-y:auto; text-align:center; color:#5a1a1a; font-size:14px; margin-top:10px; }
+.content-area .letter-text { line-height:1.5; text-align:left; }
+.content-area .image-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; justify-items:center; }
+.content-area .image-grid img { width:100%; max-width:160px; border-radius:12px; }
+
+/* Back button */
+.back { margin-top:14px; font-weight:600; color:maroon; cursor:pointer; text-align:center; }
+</style>
+</head>
+<body>
+
+<!-- Floating hearts -->
+<div class="hearts">
+  <div class="heart" style="top:5%; left:10%; animation-delay:0s; color:#ff7aa2">❤</div>
+  <div class="heart" style="top:15%; left:25%; animation-delay:0.3s; color:#ff9fc5">❤</div>
+  <div class="heart" style="top:25%; left:50%; animation-delay:0.6s; color:#ff6f9e">❤</div>
+  <div class="heart" style="top:35%; left:70%; animation-delay:0.9s; color:#ff8ab3">❤</div>
+  <div class="heart" style="top:45%; left:20%; animation-delay:1.2s; color:#ff5f9a">❤</div>
+  <div class="heart" style="top:55%; left:40%; animation-delay:1.5s; color:#ff9fc5">❤</div>
+  <div class="heart" style="top:65%; left:60%; animation-delay:1.8s; color:#ff7aa2">❤</div>
+  <div class="heart" style="top:75%; left:80%; animation-delay:2.1s; color:#ff6f9e">❤</div>
+  <div class="heart" style="top:85%; left:30%; animation-delay:2.4s; color:#ff8ab3">❤</div>
+  <div class="heart" style="top:50%; left:10%; animation-delay:2.7s; color:#ff5f9a">❤</div>
+</div>
+
+<div class="content">
+  <h1>I KNEW IT!! 🥹</h1>
+
+  <div class="box">
+    <div class="box-title">HERE IS YOUR GIFT</div>
+
+    <!-- Envelope icons -->
+    <div class="gift-grid" id="menu">
+      <div class="gift" onclick="openGift('memories')"><img src="images/icons/memories.png" alt="Memories Icon">OUR MEMORIES</div>
+      <div class="gift" onclick="openGift('letter')"><img src="images/icons/letter.png" alt="Letter Icon">LETTER</div>
+      <div class="gift" onclick="openGift('flawless')"><img src="images/icons/flawless.png" alt="Flawless Icon">FLAWLESS THARINI</div>
+      <div class="gift" onclick="openGift('date')"><img src="images/icons/date.png" alt="Date Icon">DATE?</div>
+    </div>
+
+    <!-- Content area for images/letter -->
+    <div class="content-area" id="content">
+      <div id="body" class="image-grid"></div>
+      <div class="back" onclick="backToMenu()">← Back to menu</div>
+    </div>
+  </div>
+</div>
+
+<script>
+function openGift(type) {
+  document.getElementById('menu').style.display = 'none';
+  const content = document.getElementById('content');
+  const body = document.getElementById('body');
+  body.innerHTML = ''; // clear previous content
+
+  if(type === 'letter') {
+    body.innerHTML = `<div class="letter-text">
+Dear Tharini,<br><br>You are like a blessing that god has given me. You are like the oil needed to keep a candle burning in my life. The each and every moment I spend with you is so much dramatic, fun and lovey dovey. Now I feel we have grown so much more deeper in bond, we are even more closer and OMGGGG!! I AM LOVING IT  SOOOO MUCHH. Really I will always be greatful to you for being in my life. I hope every event in your upcoming life treats you well with fulfilling what every my baby likes 🥰.<br><br>Your Kuchi Puchi 💗    </div>`;
+  } else {
+    let folder = '';
+    if(type==='memories') folder='memories';
+    else if(type==='flawless') folder='flawless';
+    else if(type==='date') folder='date';
+
+    // You can put as many images as you want
+    const imgCount = 10; // adjust to total images in folder
+    for(let i=1; i<=imgCount; i++){
+      const img = document.createElement('img');
+      img.src = `images/${folder}/${i}.jpg`; // make sure images exist
+      body.appendChild(img);
+    }
+  }
+
+  content.style.display = 'block';
+}
+
+function backToMenu() {
+  document.getElementById('content').style.display = 'none';
+  document.getElementById('menu').style.display = 'grid';
+}
+</script>
+
+</body>
+</html>
